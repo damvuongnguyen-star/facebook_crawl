@@ -3,51 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng nhập - Facebook Scanner</title>
+    <title>Social Media Crawler Tool</title>
     <style>
         body {
             font-family: 'Segoe UI', sans-serif;
             background-color: #f0f2f5;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
             height: 100vh;
             margin: 0;
         }
-        .login-card {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            text-align: center;
-            width: 350px;
-        }
-        h1 { color: #1877f2; margin-bottom: 10px; }
-        p { color: #65676b; margin-bottom: 30px; }
+        h1 { color: #333; margin-bottom: 40px; font-size: 2.5rem; text-transform: uppercase; letter-spacing: 2px; }
         
-        .btn-login {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            background-color: #1877f2;
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 6px;
-            font-size: 16px;
-            transition: background 0.3s;
+        .card-container {
+            display: flex;
+            gap: 40px; /* Khoảng cách giữa 2 thẻ */
         }
-        .btn-login:hover { background-color: #166fe5; }
+
+        .card {
+            background: white;
+            width: 250px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none; /* Bỏ gạch chân link */
+            color: inherit;
+        }
+
+        .card:hover {
+            transform: translateY(-10px); /* Hiệu ứng bay lên */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+        }
+
+        .title { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+        .desc { font-size: 14px; color: #666; }
+
+        /* Màu riêng cho từng thằng */
+        .fb-card .title { color: #1877f2; }
+        .yt-card .title { color: #ff0000; }
     </style>
 </head>
 <body>
-    <div class="login-card">
-        <h1>🔍 FB Insight Tool</h1>
-        <p>Công cụ phân tích dữ liệu & bình luận chuyên sâu dành cho Researcher.</p>
-        
-        <a href="http://localhost:8001/api/auth/facebook" class="btn-login">
-            👉 Đăng nhập bằng Facebook
+
+    <h1>🚀 Chọn Công Cụ Phân Tích</h1>
+
+    <div class="card-container">
+        <a href="fb_login.html" class="card fb-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="FB" class="icon">
+            <div class="title">Facebook</div>
+            <div class="desc">Phân tích bài viết, bình luận, tương tác & khách hàng tiềm năng.</div>
+        </a>
+
+        <a href="youtube_input.html" class="card yt-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YT" class="icon">
+            <div class="title">YouTube</div>
+            <div class="desc">Cào comment video, phân tích từ khóa & xu hướng người xem.</div>
         </a>
     </div>
+
 </body>
 </html>

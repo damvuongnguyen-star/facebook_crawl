@@ -1,22 +1,27 @@
 const express = require('express');
 const router = express.Router();
-const passport = require('passport');
+
+// Import Controller
 const FacebookController = require('../controllers/FacebookController');
+const pricontroller = require('../controllers/Youtube_PrivateController');
+const publiccontroller = require('../controllers/Youtube_PublicController');
+const passport = require('passport');
 
-// 1. Login Facebook
+// --- FACEBOOK  ---
 router.get('/auth/facebook', passport.authenticate('facebook', { scope: ['email', 'user_posts'] }));
-
-// 2. Callback
-router.get('/auth/facebook/callback',
-  passport.authenticate('facebook', { failureRedirect: '/' }),
-  (req, res) => {
-      //Login xong chuyển sang dashboard
-      res.redirect('http://127.0.0.1:5500/Frontend/dashboard.html');
-  }
-);
-
-// 3. API dữ liệu
+router.get('/auth/facebook/callback', passport.authenticate('facebook', { failureRedirect: '/' }), (req, res) => res.redirect('http://localhost:3000/fb_dashboard.html'));
 router.get('/facebook/recent', FacebookController.getRecentPosts);
 router.post('/facebook/analyze', FacebookController.analyzeSpecificPost);
+router.get('/facebook/history', FacebookController.getScanHistory);
 
+// --- YOUTUBE ---
+
+// Public 
+router.post('/youtube/scan', publiccontroller.getDataByUrl); 
+
+// Private
+router.get('/youtube/auth', pricontroller.loginGoogle);
+router.get('/auth/google/callback', pricontroller.GoogleCallBack);
+//Hiển thi vid
+router.get('/youtube/videos', publiccontroller.getVideos)
 module.exports = router;

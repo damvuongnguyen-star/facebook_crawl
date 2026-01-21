@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Facebook Scanner</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+        }
+        h1 { color: #1877f2; margin-bottom: 10px; }
+        p { color: #65676b; margin-bottom: 30px; }
+        
+        .btn-login {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #1877f2;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: background 0.3s;
+            box-sizing: border-box; /* Đảm bảo padding không làm vỡ khung */
+        }
+        .btn-login:hover { background-color: #166fe5; }
+
+        /* Style cho nút Quay lại */
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #65676b;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+            color: #1877f2;
+        }
+
+        /* Style cho nút Dev Mode (Nút đen) */
+        .btn-dev {
+            background-color: #333;
+            margin-top: 10px;
+            font-size: 14px;
+            padding: 10px;
+        }
+        .btn-dev:hover { background-color: #000; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>🔍 FB Insight Tool</h1>
+        <p>Công cụ phân tích dữ liệu & bình luận chuyên sâu dành cho Researcher.</p>
+        
+        <a href="http://localhost:8001/api/auth/facebook" class="btn-login">
+            👉 Đăng nhập bằng Facebook
+        </a>
+
+        <a href="http://localhost:8001/api/auth/dev-bypass" class="btn-login btn-dev">
+            🛠️ Chế độ Developer (Test)
+        </a>
+
+        <a href="index.html" class="back-link">
+            ⬅️ Quay lại chọn công cụ
+        </a>
+    </div>
+</body>
+</html>
